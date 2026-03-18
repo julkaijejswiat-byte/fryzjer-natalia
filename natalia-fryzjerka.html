@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalia Przybyła – Fryzjerka mobilna</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #f9f4ef;
+    --warm: #e8ddd3;
+    --rose: #c9897a;
+    --rose-dark: #a06458;
+    --brown: #3b2a25;
+    --light-text: #7a6560;
+    --gold: #c9a96e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(249,244,239,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--warm);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--rose-dark);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brown); text-decoration: none; font-weight: 500;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 70px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5vw 4rem 8vw;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--rose); font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 4vw, 4rem);
+    line-height: 1.18;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--rose-dark); }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.8; color: var(--light-text);
+    max-width: 420px; margin-bottom: 2.8rem; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rose);
+    color: #fff;
+    border: none; border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer; text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--rose-dark);
+    border: 1.5px solid var(--rose);
+    border-radius: 50px;
+    padding: 0.85rem 2.2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer; text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--rose); color: #fff; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--warm);
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #e8c5b8 0%, #d4a090 40%, #c9897a 100%);
+    opacity: 0.6;
+  }
+  /* Decorative SVG scissors */
+  .hero-visual {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .hero-photo-placeholder {
+    width: 320px; height: 420px;
+    border-radius: 60% 40% 60% 40% / 50% 50% 50% 50%;
+    background: linear-gradient(160deg, rgba(255,255,255,0.3), rgba(201,137,122,0.4));
+    border: 2px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  .hero-photo-placeholder svg { width: 130px; opacity: 0.6; }
+  .hero-img-real {
+    width: 340px; height: 440px;
+    object-fit: cover;
+    border-radius: 60% 40% 60% 40% / 50% 50% 50% 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* decorative circles */
+  .deco-circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .deco-circle.c1 { width: 200px; height: 200px; top: -60px; right: -60px; }
+  .deco-circle.c2 { width: 120px; height: 120px; bottom: 80px; left: 30px; }
+  .deco-circle.c3 { width: 60px; height: 60px; top: 50%; left: 20px; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 8vw; }
+
+  /* ── ABOUT ── */
+  .about { background: #fff; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { color: var(--light-text); line-height: 1.85; font-size: 0.97rem; margin-bottom: 1rem; font-weight: 300; }
+  .about-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--rose); display: block; }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light-text); }
+  .about-image-block {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .about-blob {
+    width: 360px; height: 400px;
+    background: linear-gradient(135deg, var(--warm) 0%, #e0c4b8 100%);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-blob img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: inherit;
+  }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 120px; height: 120px;
+    background: var(--rose);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: white; text-align: center; box-shadow: 0 8px 30px rgba(201,137,122,0.4);
+  }
+  .about-badge span:first-child { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
+  .about-badge span:last-child { font-size: 0.7rem; letter-spacing: 0.08em; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--cream); }
+  .services-header { text-align: center; margin-bottom: 4rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .service-card {
+    background: #fff; border-radius: 20px; padding: 2.5rem 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(59,42,37,0.1); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; margin-bottom: 0.7rem; color: var(--brown);
+  }
+  .service-desc { font-size: 0.88rem; color: var(--light-text); line-height: 1.7; font-weight: 300; }
+  .service-price {
+    margin-top: 1.5rem; font-size: 0.85rem; color: var(--rose);
+    font-weight: 500; letter-spacing: 0.05em;
+  }
+
+  /* ── DOJAZD ── */
+  .travel { background: var(--brown); color: var(--cream); }
+  .travel .section-label { color: var(--gold); }
+  .travel .section-title { color: white; }
+  .travel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+  .travel-zones { display: flex; flex-direction: column; gap: 1.2rem; }
+  .zone-card {
+    display: flex; align-items: center; gap: 1.5rem;
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 1.2rem 1.8rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .zone-dot {
+    width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .zone-dot.free { background: #4caf7d33; }
+  .zone-dot.paid { background: #c9a96e33; }
+  .zone-info h4 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .zone-info p { font-size: 0.82rem; color: rgba(249,244,239,0.55); font-weight: 300; }
+  .travel-note {
+    background: rgba(201,137,122,0.12);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 12px 12px 0;
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+  }
+  .travel-note p { font-size: 0.88rem; color: rgba(249,244,239,0.8); line-height: 1.7; font-weight: 300; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--cream); text-align: center; }
+  .contact .section-title { margin-bottom: 1rem; }
+  .contact-sub { color: var(--light-text); font-size: 0.97rem; font-weight: 300; margin-bottom: 3.5rem; }
+  .contact-cards { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .contact-card {
+    background: #fff; border-radius: 20px; padding: 2.5rem 3rem;
+    min-width: 220px; transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none; color: var(--brown);
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  }
+  .contact-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(59,42,37,0.12); }
+  .contact-card .cc-icon { font-size: 2.5rem; }
+  .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .contact-card p { font-size: 0.9rem; color: var(--rose); font-weight: 500; }
+  .instagram-card { background: linear-gradient(135deg, #f9f4ef, #fce8e4); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown); color: rgba(249,244,239,0.5);
+    text-align: center; padding: 2rem;
+    font-size: 0.8rem; letter-spacing: 0.08em;
+  }
+  footer span { color: var(--rose); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 55vw; min-height: 300px; }
+    .hero-left { padding: 5rem 6vw 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .travel-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-image-block { order: -1; }
+    .about-blob { width: 260px; height: 280px; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 1rem 4vw; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.78rem; }
+    section { padding: 4rem 5vw; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-photo-placeholder { width: 200px; height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Natalia Przybyła</div>
+  <ul class="nav-links">
+    <li><a href="#o-mnie">O mnie</a></li>
+    <li><a href="#uslugi">Usługi</a></li>
+    <li><a href="#dojazd">Dojazd</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <span class="hero-tag">✂ Fryzjerka mobilna · Dojazd do klienta</span>
+    <h1 class="hero-title">
+      Twoje włosy,<br>
+      <em>Twoje zasady</em> —<br>
+      u Ciebie w domu
+    </h1>
+    <p class="hero-desc">
+      Jestem Natalia — fryzjerka z pasją do pięknych fryzur i wymyślnych upięć.
+      Przyjeżdżam do Ciebie, byś mogła poczuć się wyjątkowo bez wychodzenia z domu.
+    </p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Umów wizytę</a>
+      <a href="#uslugi" class="btn-outline">Zobacz usługi</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="deco-circle c3"></div>
+    <div class="hero-visual">
+      <div class="hero-photo-placeholder">
+        <!-- Decorative scissors SVG -->
+        <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="14" stroke="white" stroke-width="3"/>
+          <circle cx="22" cy="98" r="14" stroke="white" stroke-width="3"/>
+          <circle cx="22" cy="22" r="5" fill="white" opacity="0.6"/>
+          <circle cx="22" cy="98" r="5" fill="white" opacity="0.6"/>
+          <line x1="32" y1="28" x2="92" y2="58" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <line x1="32" y1="92" x2="92" y2="62" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="93" cy="60" r="4" fill="white" opacity="0.5"/>
+          <!-- comb -->
+          <rect x="55" y="10" width="4" height="28" rx="2" fill="white" opacity="0.4"/>
+          <rect x="62" y="14" width="3" height="16" rx="1.5" fill="white" opacity="0.4"/>
+          <rect x="68" y="14" width="3" height="16" rx="1.5" fill="white" opacity="0.4"/>
+          <rect x="74" y="14" width="3" height="16" rx="1.5" fill="white" opacity="0.4"/>
+          <rect x="80" y="14" width="3" height="16" rx="1.5" fill="white" opacity="0.4"/>
+          <rect x="86" y="14" width="3" height="16" rx="1.5" fill="white" opacity="0.4"/>
+        </svg>
+        <p style="color:rgba(255,255,255,0.7);font-size:0.78rem;margin-top:1rem;letter-spacing:0.1em;font-family:'Jost',sans-serif;text-align:center;">NATALIA PRZYBYŁA<br>Fryzjerka Mobilna</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="o-mnie">
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p class="section-label">O mnie</p>
+      <h2 class="section-title">Pasja do włosów<br>od najmłodszych lat</h2>
+      <p>Już jako dziecko fascynowały mnie fryzury, upięcia i wszystko, co można zrobić z włosami. Ta miłość do fryzjerstwa doprowadziła mnie do wyboru zawodu, który kocham całym sercem.</p>
+      <p>Ukończyłam szkołę fryzjerską i regularnie poszerzam swoją wiedzę na specjalistycznych szkoleniach — bo wiem, że w tej branży nigdy nie można przestać się rozwijać. Nieustannie śledzę trendy i opanowuję nowe techniki.</p>
+      <p>Specjalizuję się w eleganckich upięciach, weselnych i okolicznościowych stylizacjach, a także codziennych fryzurach, które dodają pewności siebie.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">100+</span>
+          <span class="stat-label">zadowolonych klientek</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">6+</span>
+          <span class="stat-label">lat doświadczenia</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">pasji do włosów</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-image-block fade-in">
+      <div class="about-blob">
+        <!-- Elegant placeholder with initials -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#e8c5b8,#c9897a);">
+          <div style="width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.5);">
+            <span style="font-family:'Playfair Display',serif;font-size:2.5rem;color:white;font-style:italic;">N</span>
+          </div>
+          <p style="margin-top:1.5rem;color:rgba(255,255,255,0.8);font-size:0.78rem;letter-spacing:0.2em;font-family:'Jost',sans-serif;text-transform:uppercase;">Natalia Przybyła</p>
+          <p style="color:rgba(255,255,255,0.55);font-size:0.72rem;letter-spacing:0.1em;font-family:'Jost',sans-serif;margin-top:0.3rem;">Fryzjerka Mobilna</p>
+        </div>
+      </div>
+      <div class="about-badge">
+        <span>✓</span>
+        <span>Certyfikowana<br>fryzjerka</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="uslugi">
+  <div class="services-header fade-in">
+    <p class="section-label">Moja oferta</p>
+    <h2 class="section-title">Co mogę dla Ciebie zrobić?</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">💇‍♀️</div>
+      <h3 class="service-name">Strzyżenie</h3>
+      <p>Damskie</p>
+      <p class="service-desc">Precyzyjne strzyżenie dopasowane do kształtu twarzy i stylu życia. Klasyczne, nowoczesne lub ekspresyjne — Ty decydujesz.</p>
+      <p class="service-price">od 80 zł</p>
+      <p>Męskie</p>
+      <p class="service-desc">strzyżenie klasyczne nożyczkami, strzyżenie maszynką w różnych długościach, strzyżenie z suszeniem i układaniem, korekta karku i skroni.</p>
+      <p class="service-desc">Broda i wąsy
+modelowanie kształtu i długości brody, klasyczne golenie brzytwą na gładko, korekta wąsów, pielęgnacja brody olejkiem lub balsamem.</p>
+     <p class="service-price">od 60 zł</p> 
+      <p>Dziecięce</p>
+      <p class="service-desc">strzyżenie z myciem i suszeniem, strzyżenie z pełną stylizacją blow-dry lub lokami, korekta grzywki, strzyżenie dziecięce dla dziewczynek.</p>
+      <p class="service-price">od 40zł</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🎨</div>
+      <h3 class="service-name">Koloryzacja</h3>
+      <p class="service-desc">Farbowanie, baleyage, ombre, refleksy — każda technika wykonana z najwyższą starannością i dbałością o kondycję włosów.koloryzacja jednolita jednym kolorem na całej długości, odświeżenie koloru przy odroście,  highlights i refleksy folią na całych lub częściowych pasmach, rozjaśnianie całkowite lub na wybranych pasmach.
+</p>
+      <p class="service-price">od 150 zł</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🌸</div>
+      <h3 class="service-name">Upięcia ślubne</h3>
+      <p class="service-desc">Eleganckie upięcia na wyjątkowe okazje — wesela, studniówki, chrzciny. Spraw, żeby ten dzień był perfekcyjny.Próba ślubna z konsultacją i testową stylizacją, loki i fale karbownicą lub prostownicą.</p>
+      <p class="service-price">od 200 zł</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">✨</div>
+      <h3 class="service-name">Stylizacja</h3>
+      <p class="service-desc">Układanie, prostowanie, lokowanie i stylizacje na co dzień lub na specjalne wyjście. Efekt, który zachwyca.</p>
+      <p class="service-price">od 60 zł</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🌿</div>
+      <h3 class="service-name">Pielęgnacja</h3>
+      <p class="service-desc">Profesjonalne zabiegi pielęgnacyjne, keratynowe wygładzanie i regeneracja włosów zniszczonych nadmiernym stylizowaniem.</p>
+      <p class="service-price">od 100 zł</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🎀</div>
+      <h3 class="service-name">Upięcia okolicznościowe</h3>
+      <p class="service-desc">Koki, warkocze, loki, romantyczne fale — na każdą okazję. Fryzury, które mówią o Tobie bez słów.</p>
+      <p class="service-price">od 120 zł</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🧴</div>
+      <h3 class="service-name">Tonowanie</h3>
+      <p class="service-desc">odświeżenie koloru i dodanie połysku, neutralizacja żółtych i miedzianych tonów po koloryzacji, glossing i laminaryzacja dla intensywnego blasku i gładkości.</p>
+      <p class="service-price">od 120 zł</p>
+    </div>
+  </div>
+  </section>
+<!-- DOJAZD -->
+<section class="travel" id="dojazd">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section-label">Dojazd do klienta</p>
+    <h2 class="section-title">Przyjeżdżam do Ciebie</h2>
+    <p style="color:rgba(249,244,239,0.65);font-size:0.95rem;line-height:1.7;font-weight:300;max-width:500px;">
+      Nie musisz nigdzie jechać — sama do Ciebie przyjeżdżam! Koszt dojazdu zależy od odległości.
+    </p>
+    <div class="travel-grid">
+      <div class="travel-zones">
+        <div class="zone-card">
+          <div class="zone-dot free">🟢</div>
+          <div class="zone-info">
+            <h4>Do 5 km — BEZPŁATNY dojazd</h4>
+            <p>Bliskie okolice? Przyjeżdżam za darmo, bez żadnych dopłat.</p>
+          </div>
+        </div>
+        <div class="zone-card">
+          <div class="zone-dot paid">🟡</div>
+          <div class="zone-info">
+            <h4>5–15 km — dopłata 15–30 zł</h4>
+            <p>Mała dopłata za dojazd, która pokrywa koszt paliwa.</p>
+          </div>
+        </div>
+        <div class="zone-card">
+          <div class="zone-dot paid">🟠</div>
+          <div class="zone-info">
+            <h4>Powyżej 15 km — dopłata ustalana indywidualnie</h4>
+            <p>Skontaktuj się ze mną — razem ustalimy wygodne warunki.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="travel-note">
+          <p>
+            💡 <strong style="color:var(--cream);">Doceniam Twój czas.</strong><br><br>
+            Dlatego wybieram się do Ciebie — do domu, pracy czy ulubionej kawiarni. Zabierz swój czas wolny tylko dla siebie, a ja zajmę się resztą. Cena dojazdu jest zawsze ustalana przed wizytą, żebyś wiedziała, czego się spodziewać.
+          </p>
+        </div>
+        <div class="travel-note" style="margin-top:1.2rem;">
+          <p>
+            📍 <strong style="color:var(--cream);">Obsługuję okolice: Rybnik, Rudy Raciborskie,Kuźnia Raciborska,</strong><br><br>
+            Skontaktuj się i sprawdź, czy dojadę w Twoje okolice. Staram się być jak najbardziej elastyczna!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <p class="section-label">Kontakt</p>
+  <h2 class="section-title">Zarezerwuj wizytę</h2>
+  <p class="contact-sub">Napisz lub zadzwoń — odpiszę tak szybko, jak tylko mogę 💛</p>
+  <div class="contact-cards">
+    <a href="tel:+48500123456" class="contact-card fade-in">
+      <div class="cc-icon">📞</div>
+      <h3>Telefon</h3>
+      <p>+48 698 269 115</p>
+      <span style="font-size:0.78rem;color:var(--light-text);margin-top:0.3rem;">Zadzwoń lub napisz SMS</span>
+    </a>
+    <a href="https://www.instagram.com/fryzjer_natalka?igsh=ZmpvdzF6ZWdydDMw&utm_source=qr" target="_blank" class="contact-card instagram-card fade-in">
+      <div class="cc-icon">📸</div>
+      <h3>Instagram</h3>
+      <p>@fryzjer_natalka</p>
+      <span style="font-size:0.78rem;color:var(--light-text);margin-top:0.3rem;">Napisz w wiadomości prywatnej</span>
+    </a>
+    <a href="https://www.facebook.com/share/1FTExUAMGA/?mibextid=wwXIfr" target="_blank" class="contact-card fade-in">
+      <div class="cc-icon">💬</div>
+      <h3>Messenger</h3>
+      <p>Natalia Przybyła</p>
+      <span style="font-size:0.78rem;color:var(--light-text);margin-top:0.3rem;">Szybki kontakt przez Messenger</span>
+    </a>
+  </div>
+  <p style="margin-top:3.5rem;font-size:0.85rem;color:var(--light-text);">
+    ✨ <em>Każda klientka jest dla mnie wyjątkowa — cieszę się na każde nowe spotkanie!</em>
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 <span>Natalia Przybyła</span> · Fryzjerka Mobilna · Wszystkie prawa zastrzeżone</p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
